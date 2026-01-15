@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Happy Birthday Jojo! 🎂</title>
+    <link rel="icon" type="image/png" href="pharmacist.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cute-effects.css">
+</head>
+
+<body>
+    <!-- Background Music (plays throughout entire experience) -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="tune.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- LOGIN SCREEN (hidden by default, shown by JS) -->
+    <div id="loginScreen" class="login-screen hidden">
+        <div class="login-wrapper">
+            <!-- Video Display -->
+            <div class="video-frame" id="videoFrame">
+                <div class="video-glow"></div>
+                <video id="loginVideo" autoplay loop playsinline class="birthday-video">
+                    <source src="bithday.mp4" type="video/mp4">
+                </video>
+                <div class="video-play-indicator" id="playIndicator">▶</div>
+                <div class="video-hearts">💕</div>
+                <div class="video-tap-hint">Tap to play/pause</div>
+            </div>
+
+            <!-- Login Form -->
+            <div class="login-container">
+                <div class="login-hearts">💕</div>
+                <h1 class="login-title">A Special Surprise Awaits...</h1>
+                <p class="login-subtitle">Enter the magic word to continue 💖</p>
+                <div class="login-form">
+                    <input type="password" id="passwordInput" class="login-input" placeholder="Enter password..."
+                        autocomplete="off">
+                    <button id="loginBtn" class="login-btn">
+                        <span>Open Surprise 🎁</span>
+                    </button>
+                </div>
+                <p id="loginError" class="login-error"></p>
+                <div class="login-hint">💡 Hint: Something special about us...</div>
+            </div>
+        </div>
+        <!-- Music Toggle on Login -->
+        <button class="music-toggle login-music-toggle playing" id="loginMusicToggle" title="Toggle Music"
+            onclick="toggleMusic()">
+            🎵
+        </button>
+        <div class="login-bubbles" id="loginBubbles"></div>
+    </div>
+
+    <!-- MAIN BIRTHDAY CONTENT (Hidden initially) -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Bubbles Container -->
+        <div class="bubbles-container" id="bubblesContainer"></div>
+
+        <!-- Hearts Background Container -->
+        <div class="hearts-bg-container" id="heartsBgContainer"></div>
+
+        <!-- Confetti Container -->
+        <div class="confetti-container" id="confettiContainer"></div>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="crown">👑</div>
+                <h1 class="main-title">
+                    <span class="greeting">Happy Birthday</span>
+                    <span class="name">Jojo</span>
+                </h1>
+                <div class="age-badge">
+                    <span class="age-number">23</span>
+                    <span class="age-text">Years of Wonderful You!</span>
+                </div>
+                <p class="subtitle">Dr. Joud - The Most Amazing Pharmacist 💊💕</p>
+                <div class="pharmacist-dolls">
+                    <img src="pharmacist2.png" alt="Cute Pharmacist" class="pharmacist-doll">
+                    <img src="pharmacist.png" alt="Cute Pharmacist" class="pharmacist-doll">
+                </div>
+                <div class="date-display">
+                    <span class="date-icon">📅</span>
+                    <span class="date-text">January 16, 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown Section -->
+        <section class="countdown-section" id="countdownSection">
+            <div class="section-container">
+                <h2 class="section-title">🎊 Birthday Countdown 🎊</h2>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                <p class="countdown-message" id="countdownMessage"></p>
+            </div>
+        </section>
+
+        <!-- Love Message Section -->
+        <section class="message-section">
+            <div class="section-container">
+                <div class="message-card">
+                    <div class="card-decoration top-left">✨</div>
+                    <div class="card-decoration top-right">💖</div>
+                    <div class="card-decoration bottom-left">🌸</div>
+                    <div class="card-decoration bottom-right">✨</div>
+
+                    <h2 class="message-title">To My Dearest Jojo 💕</h2>
+                    <div class="message-content">
+                        <p>On this special day, I want you to know how incredibly lucky I am to have you in my life.
+                            You're
+                            not just my fiancée – you're my best friend, my confidant, and my forever love.</p>
+                        <p>Your dedication as a pharmacist inspires me every day. The way you care for others, your
+                            intelligence, and your beautiful heart make you the most amazing person I know.</p>
+                        <p>Here's to 23 years of the wonderful person you've become, and to all the beautiful years
+                            we'll
+                            share together! 🥂</p>
+                    </div>
+                    <div class="signature">
+                        <span>With All My Love,</span>
+                        <span class="heart-signature">❤️ Forever Yours ❤️</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pharmacy Theme Section -->
+        <section class="pharmacy-section">
+            <div class="section-container">
+                <h2 class="section-title">🏥 Our Favorite Pharmacist 💊</h2>
+                <div class="pharmacy-grid">
+                    <div class="pharmacy-card">
+                        <div class="pharmacy-icon">💊</div>
+                        <h3>Healer of Hearts</h3>
+                        <p>You heal not just with medicine, but with your kindness and compassion</p>
+                    </div>
+                    <div class="pharmacy-card">
+                        <div class="pharmacy-icon">🔬</div>
+                        <h3>Brilliant Mind</h3>
+                        <p>Your knowledge and dedication to your profession is truly admirable</p>
+                    </div>
+                    <div class="pharmacy-card">
+                        <div class="pharmacy-icon">💝</div>
+                        <h3>Pure Heart</h3>
+                        <p>The care you show to every patient reflects your beautiful soul</p>
+                    </div>
+                    <div class="pharmacy-card">
+                        <div class="pharmacy-icon">⭐</div>
+                        <h3>Shining Star</h3>
+                        <p>You light up every room and every life you touch</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <div class="section-container">
+                <h2 class="section-title">🌟 Birthday Wishes 🌟</h2>
+                <div class="wishes-container">
+                    <div class="wish-bubble" style="--delay: 0s">
+                        <span class="wish-emoji">🎁</span>
+                        <p>May all your dreams come true</p>
+                    </div>
+                    <div class="wish-bubble" style="--delay: 0.2s">
+                        <span class="wish-emoji">💫</span>
+                        <p>Wishing you endless happiness</p>
+                    </div>
+                    <div class="wish-bubble" style="--delay: 0.4s">
+                        <span class="wish-emoji">🌹</span>
+                        <p>May your day be as beautiful as you</p>
+                    </div>
+                    <div class="wish-bubble" style="--delay: 0.6s">
+                        <span class="wish-emoji">🎈</span>
+                        <p>Here's to love, laughter, and joy</p>
+                    </div>
+                    <div class="wish-bubble" style="--delay: 0.8s">
+                        <span class="wish-emoji">🌈</span>
+                        <p>May success follow you everywhere</p>
+                    </div>
+                    <div class="wish-bubble" style="--delay: 1s">
+                        <span class="wish-emoji">💖</span>
+                        <p>You deserve all the love in the world</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message Section -->
+        <section class="final-section">
+            <div class="section-container">
+                <div class="final-message">
+                    <div class="hearts-animation">
+                        <span class="floating-heart" style="--delay: 0s">❤️</span>
+                        <span class="floating-heart" style="--delay: 0.5s">💕</span>
+                        <span class="floating-heart" style="--delay: 1s">💖</span>
+                        <span class="floating-heart" style="--delay: 1.5s">💗</span>
+                        <span class="floating-heart" style="--delay: 2s">💝</span>
+                    </div>
+                    <h2>Happy 23rd Birthday, Jojo!</h2>
+                    <p class="final-quote">"You are my today and all of my tomorrows."</p>
+                    <div class="cake-emoji">🎂</div>
+                    <button class="surprise-btn" id="surpriseBtn">
+                        <span>Click for a Surprise! 🎉</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Music Toggle -->
+        <button class="music-toggle playing" id="musicToggle" title="Toggle Music" onclick="toggleMusic()">
+            🎵
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
